@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { between, clash, hours, lanes, monday, past, plus } from './rules'
+import { between, clash, hours, lanes, monday, past, plus, starts } from './rules'
 import type { Shift } from './types'
 const s = (id: string, from: number, to: number, who: string | null = 'a', day = '2027-06-12'): Shift => ({ id, day, from: from * 60, to: to * 60, who })
 describe('weeks', () => {
@@ -17,4 +17,11 @@ describe('the cloth', () => {
   it('has room for a busy day', () => { expect(lanes([1, 2, 3, 4, 5].map((n) => s(`${n}`, 8, 12, `${n}`))).count).toBe(5); expect(lanes([]).count).toBe(0) })
 })
 it('hours add up', () => { expect(hours([s('1', 8, 14), s('2', 14, 15.5), s('3', 8, 20, 'b')], 'a')).toBe(7.5) })
+describe('the café’s own clock', () => {
+  it('decides, wherever the phone is', () => {
+    const x = s('1', 8, 14); expect(starts(x, 'Europe/London')).toBe(Date.UTC(2027, 5, 12, 7)); expect(starts(x, 'Africa/Cairo')).toBe(Date.UTC(2027, 5, 12, 5)); expect(starts(x, 'America/New_York')).toBe(Date.UTC(2027, 5, 12, 12))
+    expect(past(x, Date.UTC(2027, 5, 12, 6, 59), 'Europe/London')).toBe(false); expect(past(x, Date.UTC(2027, 5, 12, 7), 'Europe/London')).toBe(true)
+  })
+  it('is right on the days the clocks change', () => { expect(starts(s('1', 8, 14, 'a', '2027-03-28'), 'Europe/London')).toBe(Date.UTC(2027, 2, 28, 7)); expect(starts(s('1', 8, 14, 'a', '2027-10-31'), 'Europe/London')).toBe(Date.UTC(2027, 9, 31, 8)) })
+})
 it('a shift that has begun is past', () => { const x = s('1', 8, 14); expect(past(x, new Date(2027, 5, 12, 7, 59).getTime())).toBe(false); expect(past(x, new Date(2027, 5, 12, 8).getTime())).toBe(true) })

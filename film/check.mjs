@@ -47,6 +47,11 @@ const tests = [
     await button(p, /^Sunday 20 June.*Wren/).click(); await button(p, 'Change the hours').click(); await p.getByRole('combobox', { name: /^To/ }).selectOption({ label: '19:30' }); await button(p, 'Save').click(); await p.waitForTimeout(200); a = await all(p); assert.equal(a.find((x) => x.id === s.id).to, 1170)
     await button(p, 'Remove it').click(); await p.waitForTimeout(200); assert.equal((await all(p)).length, n)
   }),
+  test('two windows: an old form can’t undo someone’s yes', {}, async (open) => {
+    const a = await open('#/marta'), b = await open('#/ivo'); await button(a, SAT).click(); await button(a, 'Change the hours').click(); await a.getByRole('combobox', { name: /^To/ }).selectOption({ label: '13:00' })
+    await drop(b); await button(b, 'See it as Bash').click(); await button(b, 'I’ll take it').click(); await b.getByText('You', { exact: true }).waitFor()
+    await a.getByText('It changed hands while you had it open').waitFor(); await button(a, 'Save').click(); await button(a, /^Saturday 19 June, 8 to 13, Bash/).waitFor(); assert.equal((await all(a)).filter((s) => s.day === '2027-06-19' && s.from === 480 && s.to === 780 && s.who === 'bash').length, 1)
+  }),
   test('hours that make no sense are caught', {}, async (open) => { const p = await open('#/marta'); await button(p, 'Add a shift on Sunday 20 June').click({ position: { x: 20, y: 380 } }); await p.getByRole('combobox', { name: /^To/ }).selectOption({ label: '7:00' }); await p.getByText('It has to end after it starts.').waitFor(); assert.ok(await button(p, 'Knit it in').isDisabled()) }),
   test('a shift can be handed straight to someone else', {}, async (open) => { const p = await open('#/marta'); await button(p, SAT).click(); assert.ok(await p.locator('.pick').getByRole('button', { name: 'Nora' }).isDisabled()); await p.locator('.pick').getByRole('button', { name: 'Bash' }).click(); await p.waitForTimeout(200); assert.equal((await sat(p)).who, 'bash') }),
   test('what has started can’t be changed', {}, async (open) => { const p = await open('#/marta/2027-06-07'); await button(p, /^Monday 7 June, 7 to 13/).click(); await p.getByText('It has already started').waitFor(); assert.equal(await p.locator('.pick').count(), 0) }),

@@ -42,14 +42,14 @@ It starts on an invented café and keeps everything in your browser. Tap a ball 
 
 ## Database
 
-Copy `.env.example` to `.env`, add your Supabase address and publishable key, turn on anonymous sign-ins, then apply `supabase/migrations` and `supabase/seed.sql`. Open `#/join/marta-first-link` once to become Marta, who runs the café, and change that code in the seed before using it anywhere public. She makes one-time links for everyone else.
+Copy `.env.example` to `.env`, add your Supabase address and publishable key, turn on anonymous sign-ins, apply `supabase/migrations`, then run `supabase/seed.sql` in the SQL editor. It answers with the first link, which works once and makes you Marta, who runs the café. She makes one-time links for everyone else, and a spare for herself in case the phone is lost.
 
 These rules are held by the database itself, not only by the app:
 
 - nobody is ever in two places at once: an exclusion constraint, so even a direct update can't do it
-- a shift goes to the first person who takes it
+- a shift goes to the first person who takes it, and saving an old form can't undo that
 - you can only drop your own shift, and only the person who runs the place can plan
-- a shift that has started can't be changed
+- a shift that has started, on the café's own clock, can't be changed
 - nobody sees another café's week
 
 ## Tests

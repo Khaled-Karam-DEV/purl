@@ -28,7 +28,7 @@ export const demo: Repo = {
   watch(changed) { tell = changed; const f = (e: StorageEvent) => { if (e.key === KEY) changed() }; addEventListener('storage', f); return () => removeEventListener('storage', f) },
   drop: (id) => change((all) => swap(all, { ...find(all, id), who: null })),
   take: (id, me) => change((all) => { const s = find(all, id); if (s.who === me) return all; if (s.who) throw new Refused('taken'); if (clash(all, s, me)) throw new Refused('busy'); return swap(all, { ...s, who: me }) }),
-  put: (s) => change((all) => { if (past(s) || all.some((x) => x.id === s.id && past(x))) throw new Refused('past'); if (s.who && clash(all, s, s.who)) throw new Refused('busy'); return swap(all, s) }),
+  put: (s, was) => change((all) => { const now = all.find((x) => x.id === s.id); if (now && now.who !== was) throw new Refused('moved'); if (past(s) || all.some((x) => x.id === s.id && past(x))) throw new Refused('past'); if (s.who && clash(all, s, s.who)) throw new Refused('busy'); return swap(all, s) }),
   remove: (id) => change((all) => { find(all, id); return all.filter((x) => x.id !== id) }),
   join: async () => {}, link: async () => '', reset: async () => { write(fresh()); tell() },
 }

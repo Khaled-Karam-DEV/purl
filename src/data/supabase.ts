@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 import { plus } from './rules'
 import { Refused, type Repo, type Shop, type Slip } from './types'
 
-const codes: Record<Slip, true> = { taken: true, busy: true, past: true, gone: true, 'not-yours': true, offline: true, unknown: true }
+const codes: Record<Slip, true> = { taken: true, busy: true, past: true, gone: true, moved: true, boss: true, 'not-yours': true, offline: true, unknown: true }
 const problem = (e: { message: string; code?: string }, status = 0) =>
   new Refused(Object.hasOwn(codes, e.message) ? (e.message as Slip) : e.code === '42501' || status === 401 || status === 403 ? 'not-yours' : status === 0 || status >= 500 ? 'offline' : 'unknown')
 const none: Shop = { name: '', opens: 420, closes: 1200, people: [] }
@@ -25,7 +25,7 @@ export function supabaseRepo(url: string, key: string): Repo {
       return () => { db.removeChannel(c); clearInterval(slow) }
     },
     drop: (id) => call('drop_shift', { shift: id }), take: (id) => call('take_shift', { shift: id }), remove: (id) => call('remove_shift', { shift: id }),
-    put: (s) => call('put_shift', { shift: s.id, on_day: s.day, starts: s.from, ends: s.to, who: s.who }),
+    put: (s, was) => call('put_shift', { shift: s.id, on_day: s.day, starts: s.from, ends: s.to, who: s.who, was }),
     async join(code) {
       const { data: { session } } = await db.auth.getSession()
       if (!session) { const { error } = await db.auth.signInAnonymously(); if (error) throw problem(error, error.status) }

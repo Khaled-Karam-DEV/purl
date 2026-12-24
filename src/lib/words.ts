@@ -9,6 +9,7 @@ export const weekOf = (a: string, b: string) => (monthOf(a) === monthOf(b) ? `${
 export const much = (h: number) => `${Math.round(h * 10) / 10} ${h === 1 ? 'hour' : 'hours'}`
 const slips: Record<Slip, string> = {
   taken: 'Someone took it just before you.', busy: 'That’s two places at once. They already work then.', past: 'It has already started, so it can’t be changed.', gone: 'That shift isn’t there any more.',
+  moved: 'It changed hands while you had it open. Check who has it, then save again.', boss: 'This phone already runs the café, so the link wasn’t used. Open it on the other phone.',
   'not-yours': 'That isn’t yours to change.', offline: 'No connection. Nothing was changed. Try again in a moment.', unknown: 'That didn’t work. Nothing was changed.',
 }
 export const slip = (e: unknown) => (e instanceof Refused ? slips[e.why] : e instanceof TypeError ? slips.offline : slips.unknown)
