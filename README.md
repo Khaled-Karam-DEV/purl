@@ -4,6 +4,8 @@
 
 [![Ivo's Saturday unravels, and Bash's yarn is knitted into the hole](media/preview.webp)](https://github.com/Khaled-Karam-DEV/purl/raw/main/media/purl-promo.mp4)
 
+**[Try it](https://purl-cloth.vercel.app)**: no account, and the demo stays in your browser.
+
 *Click the picture to download the film (31 seconds, with sound).*
 
 ![Purl](media/purl-cover.png)
