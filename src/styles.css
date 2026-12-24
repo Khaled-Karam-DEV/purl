@@ -1,0 +1,69 @@
+:root { --bg: #2f3a2c; --up: #3a4736; --line: #5c6b53; --ink: #f3efdf; --soft: #c6ccb5; --tag: #f3efdf; --dark: #1c2119; color-scheme: dark; font: 500 17px/1.4 "Sofia Sans Variable", system-ui, sans-serif; background: var(--bg); color: var(--ink) }
+* { box-sizing: border-box; margin: 0 }
+body { min-height: 100dvh; -webkit-text-size-adjust: 100% }
+button, select { font: inherit; color: inherit }
+button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button:disabled { cursor: default }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+h1 { font-size: 34px; line-height: 1.05; font-weight: 740; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere }
+h2 { font-size: 21px; line-height: 1.2; font-weight: 680; overflow-wrap: anywhere }
+h2.big { font-size: 27px; outline: 0 }
+h3 { font-size: 17px; font-weight: 640; margin-top: 8px }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 26px 40px; padding: 32px 36px; max-width: 1560px; margin: auto }
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px }
+header nav { display: flex; align-items: center; gap: 2px; font-size: 19px; color: var(--soft) }
+header nav span { min-width: 9.2em; text-align: center; font-variant-numeric: tabular-nums }
+header nav button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; color: var(--ink) }
+.week { min-width: 0 }
+.days { display: flex; font-size: 19px; font-weight: 660; margin-bottom: 8px }
+.days span { flex: none; white-space: nowrap }
+.days i { font-style: normal; font-weight: 500; color: var(--soft); margin-left: 6px }
+.board { position: relative }
+.board canvas { position: absolute; inset: 0; display: block }
+.hour { position: absolute; left: 0; transform: translateY(-50%); color: var(--soft); font-size: 16px; font-variant-numeric: tabular-nums }
+.empty, .shift, .who { position: absolute }
+.empty { top: 0; border-radius: 6px }
+.shift { display: flex; align-items: flex-start; padding: 7px 0 0 6px; border-radius: 5px; min-width: 0 }
+.shift.picked { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 2 }
+.shift:focus-visible { z-index: 3 }
+.tag { background: var(--tag); color: var(--dark); font: 660 15.5px/1.35 "Sofia Sans Semi Condensed Variable", sans-serif; padding: 0 7px 1px; max-width: calc(100% - 5px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; animation: sewn .22s cubic-bezier(.2, .8, .3, 1) }
+.shift.open .tag { background: #cf3f26; color: #fff }
+.slim { padding-left: 4px } .slim .tag { font-size: 14px; padding: 0 4px 1px; max-width: calc(100% - 3px); text-overflow: clip }
+@keyframes sewn { from { opacity: 0; transform: translateY(-5px) } }
+@media (hover: hover) { .shift:hover .tag { text-decoration: underline; text-underline-offset: 2px } header nav button:hover, .line:hover, .list button:hover, .pick button:not(:disabled):hover { background: #465540 } .main:hover { background: #fff } }
+.who { text-align: left; line-height: 1.15; min-height: 54px; padding-block: 5px; padding-right: 12px; border-radius: 32px; display: flex; flex-direction: column; justify-content: center }
+.who b { font-weight: 660; font-size: 18px } .who small { color: var(--soft); font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums }
+.who.stack { align-items: center; text-align: center; padding-right: 0; border-radius: 12px } span.who.stack { min-height: 0; padding: 4px 0 } .stack b { font-size: 16px } .stack small { font-size: 14px }
+.who.on { box-shadow: inset 0 0 0 2px var(--ink) }
+aside { padding-top: 35px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px }
+.panel { display: grid; gap: 34px }
+.part { display: grid; gap: 12px; justify-items: start }
+.hole { display: grid; gap: 10px; justify-items: stretch; width: 100%; background: var(--up); border-radius: 10px; padding: 14px 16px 16px }
+.hole b, .list b { font-weight: 660 }
+.main, .yarn { min-height: 50px; padding: 8px 20px; border-radius: 8px; font-weight: 680; width: 100%; background: var(--ink); color: var(--dark); transition: background-color .15s, transform .12s }
+.main:active, .yarn:active, .line:active { transform: scale(.98) }
+.main:disabled, .yarn:disabled { opacity: .55 }
+.line { min-height: 44px; padding: 6px 14px; border-radius: 8px; border: 1.5px solid var(--line); font-weight: 600; transition: background-color .15s, transform .12s }
+.back { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line) }
+.soft { color: var(--soft); overflow-wrap: anywhere } .copy { user-select: all }
+.err { color: #ffc3b4; font-weight: 600 }
+.list { list-style: none; padding: 0; width: calc(100% + 20px); margin-left: -10px }
+.list button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; align-items: center; padding: 4px 10px; border-radius: 8px; font-variant-numeric: tabular-nums }
+.who-line { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 640 }
+.who-line i, .pick i { width: 18px; height: 18px; border-radius: 50%; flex: none }
+.pick { display: flex; flex-wrap: wrap; gap: 8px }
+.pick button { min-height: 44px; padding: 4px 14px 4px 11px; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 8px; font-weight: 600 }
+.pick button[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink) }
+.pick button:disabled { opacity: .45; text-decoration: line-through }
+.row { display: flex; flex-wrap: wrap; gap: 10px; width: 100% } .row label { flex: 1; min-width: 110px }
+label { display: grid; gap: 5px; font-weight: 600; width: 100% }
+select { min-height: 48px; width: 100%; padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--up); font-weight: 500 }
+footer { color: var(--soft); display: grid; gap: 10px; justify-items: start; font-size: 16px } footer .line { color: var(--ink) }
+.blank { min-height: 100dvh; display: grid; place-content: center; justify-items: start; gap: 16px; padding: 28px; max-width: 440px; margin: auto }
+@media (max-width: 1080px) { .app { grid-template-columns: minmax(0, 1fr); padding: 24px } aside { padding-top: 0 } .panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) } }
+@media (max-width: 667px) {
+  .app { padding: 18px 14px 28px; gap: 16px } h1 { font-size: 28px } header { justify-content: space-between } header nav { margin: 0 -10px; font-size: 18px }
+  .days { font-size: 15px; margin-bottom: 5px } .days i { display: block; margin: 0; font-size: 15px } .days span { line-height: 1.15 }
+  .shift { padding: 3px 0 0 1px } .shift .tag { font-size: 13px; padding: 0 3px; animation: none; max-width: calc(100% - 1px) } .shift.open .tag { padding: 0 5px }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important } }
