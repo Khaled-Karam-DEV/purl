@@ -32,7 +32,7 @@ const tests = [
   }),
   test('someone who already works then can’t take it', {}, async (open) => { const p = await open('#/ivo'); await drop(p); await button(p, 'See it as Nora').click(); await p.getByText('You’re on 8 to 15 that day.').waitFor(); assert.equal(await button(p, 'I’ll take it').count(), 0) }),
   test('two windows: only the first gets it, and both see it', {}, async (open) => {
-    const a = await open('#/ivo'), b = await open('#/bash'); await drop(a); await button(b, SAT).click(); await button(b, 'I’ll take it').waitFor()
+    const a = await open('#/ivo'), b = await open('#/bash'); await drop(a); await button(b, SAT).click(); await b.getByText('Whole week').waitFor(); await button(b, 'I’ll take it').waitFor()
     await button(a, 'See it as Marta').click(); await button(a, 'I’ll take it').click(); await b.locator('.who-line', { hasText: 'Marta' }).waitFor(); assert.equal((await sat(b)).who, 'marta')
   }),
   test('losing the race says so', {}, async (open) => {
