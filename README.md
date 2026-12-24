@@ -18,7 +18,7 @@
 | **The problem** | Someone is ill, and the owner scrolls a group chat to find who is free |
 | **Runs on** | Web, phone and desktop |
 | **Built with** | React, TypeScript, Canvas, Supabase (PostgreSQL) |
-| **Tested** | 44 automated checks, run on every push. [![CI](https://github.com/Khaled-Karam-DEV/purl/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Khaled-Karam-DEV/purl/actions/workflows/ci.yml) |
+| **Tested** | 51 automated checks, run on every push. [![CI](https://github.com/Khaled-Karam-DEV/purl/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Khaled-Karam-DEV/purl/actions/workflows/ci.yml) |
 | **About** | A personal project, with no client behind it |
 
 ## What's in it
